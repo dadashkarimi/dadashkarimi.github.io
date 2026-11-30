@@ -1,15 +1,15 @@
 {
   "source": "serpapi/google_scholar_author",
   "authorId": "LrXokpIAAAAJ",
-  "updatedAt": "2026-11-23T10:21:58.519Z",
+  "updatedAt": "2026-11-30T10:23:00.452Z",
   "sinceYear": "2021",
   "metrics": {
-    "citationsAll": 697,
-    "citationsSince2021": 615,
+    "citationsAll": 702,
+    "citationsSince2021": 620,
     "hIndexAll": 11,
-    "hIndexSince2021": 10,
-    "i10All": 13,
-    "i10Since2021": 10
+    "hIndexSince2021": 11,
+    "i10All": 14,
+    "i10Since2021": 11
   },
   "citationsByYear": [
     {
@@ -50,11 +50,11 @@
     },
     {
       "year": 2025,
-      "citations": 154
+      "citations": 152
     },
     {
       "year": 2026,
-      "citations": 133
+      "citations": 140
     }
   ]
 }

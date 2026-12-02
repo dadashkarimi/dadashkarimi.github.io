@@ -691,7 +691,7 @@ body.theme-dark .social-icons a img:hover { opacity: 1; }
     <iframe
       id="tractsFrame"
       class="tracts-frame"
-      src="brain_hcp842_3d_embedded.html?theme=dark&autostart=false"
+      src="brain_hcp842_3d_embedded.html?theme=dark&autostart=true"
       title="Brain Tractography HCP-842 3D"
       loading="eager"
       referrerpolicy="no-referrer"
@@ -706,7 +706,7 @@ body.theme-dark .social-icons a img:hover { opacity: 1; }
   <div class="education-list">
     <div class="education-item"><div class="education-year">2012 / 2015</div><div><div class="education-place">University of Tehran</div><div class="education-detail">Bachelor’s and master’s degrees · early research in information retrieval</div></div></div>
     <div class="education-item"><div class="education-year">2017–2023</div><div><div class="education-place">Yale University</div><div class="education-detail">PhD in Computer Science · with Dustin Scheinost and Amin Karbasi</div></div></div>
-    <div class="education-item"><div class="education-year">2023–2024</div><div><div class="education-place">Massachusetts General Hospital / Harvard Medical School</div><div class="education-detail">Research Fellow · July 2023–October 2024</div></div></div>
+    <div class="education-item"><div class="education-year">2023–2024</div><div><div class="education-place">Athinoula A. Martinos Center for Biomedical Imaging, Massachusetts General Hospital / Harvard Medical School</div><div class="education-detail">Research Fellow · with Malte Hoffmann and Bruce Fischl · July 2023–October 2024</div></div></div>
     <div class="education-item"><div class="education-year">2024–present</div><div><div class="education-place">University of Pennsylvania</div><div class="education-detail">Postdoctoral Researcher · with Ragini Verma · since November 2024</div></div></div>
   </div>
 </section>
@@ -725,8 +725,8 @@ body.theme-dark .social-icons a img:hover { opacity: 1; }
       <div class="note-meta"><a href="https://doi.org/10.1016/j.media.2023.102864" target="_blank" rel="noreferrer">CAROT · Medical Image Analysis, 2023 →</a></div>
     </div>
     <div class="note">
-      <div class="note-tag">MGH / Harvard · fetal MRI</div><h3>Locating and segmenting the fetal brain</h3>
-      <p>At MGH, I worked on fetal brain segmentation and extraction from MRI. The method combines models trained with synthetic images and a staged search that first locates the brain, then refines its mask. It addresses limited labeled data and variation in fetal size and position.</p>
+      <div class="note-tag">Martinos Center, MGH / Harvard · fetal MRI</div><h3>Locating and segmenting the fetal brain</h3>
+      <p>At the Martinos Center at MGH, with Malte Hoffmann and Bruce Fischl, I worked on fetal brain segmentation and extraction from MRI. The method combines models trained with synthetic images and a staged search that first locates the brain, then refines its mask. It addresses limited labeled data and variation in fetal size and position.</p>
       <div class="note-meta"><a href="https://arxiv.org/abs/2410.20532" target="_blank" rel="noreferrer">Search Wide, Focus Deep · 2024 preprint →</a></div>
     </div>
     <div class="note">
@@ -817,6 +817,15 @@ body.theme-dark .social-icons a img:hover { opacity: 1; }
     if (!tractFrame || !tractFrame.contentWindow) return;
     tractRevealRequested = true;
     tractFrame.contentWindow.postMessage({ type: 'startReveal' }, '*');
+    // Retry briefly to avoid first-load timing races between iframe boot and message delivery.
+    setTimeout(function () {
+      if (!tractFrame || !tractFrame.contentWindow) return;
+      tractFrame.contentWindow.postMessage({ type: 'startReveal' }, '*');
+    }, 400);
+    setTimeout(function () {
+      if (!tractFrame || !tractFrame.contentWindow) return;
+      tractFrame.contentWindow.postMessage({ type: 'startReveal' }, '*');
+    }, 1200);
   }
 
   function setTheme(theme) {
